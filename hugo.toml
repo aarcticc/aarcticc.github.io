@@ -1,7 +1,77 @@
-baseURL = 'https://example.org/'
-locale = 'en-us'
-title = 'My New Hugo Project'
+baseURL = "https://aarcticc.github.io/"
+locale = "en-us"
+title = "aarcticc.github.io"
+theme = "rusty-poison"
+enableEmoji = true
+pagination.pagerSize = 10
 
-[caches]
-  [caches.images]
-    dir = ':cacheDir/images'
+[params]
+  brand = "aarcticc.github.io"
+  brand_image = "/images/logo.png"     # optional, lives in /static
+  description = "All my documentation and more..."        # default meta description
+  tagline = "// short tagline"         # appears under the website name in the sidebar
+  copyright_start_year = 2026          # optional, shows "2016–<current year>" in the footer
+  prompt = "~/aarcticc $"                   # prompt shown above the website name in the sidebar
+  favicon = "/favicon.png"
+  showDarkLight = true                 # show topbar theme toggle
+  hideToc = false
+
+  front_page_content = ["posts"]       # which sections show on the home page
+
+  menu = [
+    {Name = "posts", URL = "/posts/", HasChildren = false},
+    {Name = "series", URL = "/series/", HasChildren = false},
+    {Name = "tags",  URL = "/tags/", HasChildren = false},
+    # {Name = "projects", URL = "/projects/", HasChildren = false},
+  ]
+
+  github_url    = "https://github.com/aarcticc"
+  #mastodon_url  = "https://mastodon.social/@you"
+  # bluesky_url, x_url, linkedin_url, youtube_url, discord_url, instagram_url,
+  # facebook_url, email_url, twitter_url - all optional
+
+  rss_icon    = true
+  rss_section = "posts"
+
+[taxonomies]
+  series = "series"
+  tags   = "tags"
+
+[related]
+  threshold = 80
+  includeNewer = true
+  toLower = false
+  [[related.indices]]
+    name = "tags"
+    weight = 100
+  [[related.indices]]
+    name = "series"
+    weight = 80
+  [[related.indices]]
+    name = "date"
+    weight = 10
+
+[markup]
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 4
+    ordered = false
+  [markup.highlight]
+    codeFences = true
+    noClasses = false
+    style = "monokai"     # cosmetic when noClasses=false; theme ships its own colors
+    tabWidth = 2
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block  = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)']]
+
+[security]
+  # Required - Hugo's default exec allowlist has no tailwindcss entry.
+  [security.exec]
+    allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']
